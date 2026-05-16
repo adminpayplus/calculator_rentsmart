@@ -1,17 +1,16 @@
-
 ---
-doc_id: DOC-003
-title: User Journey, UX Flow & Specification
+doc_id: DOC-004
+title: Calculation Logic Specification
 version: 0.1.0
 status: Draft
-owner: UX Lead
+owner: Engineering Lead
 reviewers:
   - Product Lead
-  - Engineering Lead
-  - Content Lead
+  - Data Lead
+  - QA Lead
 approvers:
+  - Engineering Owner
   - Product Owner
-  - UX Owner
 last_updated: 2026-05-16
 ---
 
