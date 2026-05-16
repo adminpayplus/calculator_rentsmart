@@ -1,7 +1,7 @@
 ---
 doc_id: DOC-001
-title: Project Charter & Product Positioning
-version: 0.1.0
+title: Project Charter
+version: 0.2.0
 status: Draft
 owner: Product Owner
 reviewers:
@@ -10,183 +10,158 @@ reviewers:
   - UX Lead
 approvers:
   - Product Owner
-  - Engineering Owner
 last_updated: 2026-05-16
 ---
 
-# Project Charter & Product Positioning
+# Project Charter
 
-## 1. Project Name
+## 1. Product Name
 
 Rental Rewards Strategy Tool
 
-Working names:
-- Rent Rewards Calculator
-- Rent Payment Reward Planner
-- Rental Cashback & Miles Strategy Tool
+---
 
-Final product name can be changed without affecting product logic.
+## 2. Product Summary
+
+Rental Rewards Strategy Tool helps users evaluate whether paying rent by credit card is worthwhile and, if so, which credit card strategy offers the best estimated reward outcome.
+
+The product compares cashback, miles, and mixed reward strategies based on:
+
+- Monthly rent amount.
+- Card reward mechanics.
+- Service fee.
+- User reward preference.
+- Existing card ownership.
+- Effort tolerance.
+- Card eligibility and promotion data where available.
+
+The tool is designed to provide a practical recommendation, not merely a raw calculation.
 
 ---
 
-## 2. Project Purpose
+## 3. Problem Statement
 
-This project helps users decide the most suitable credit card payment strategy for paying rent.
+Rent is one of the largest recurring monthly expenses for many users. If rent can be paid by credit card, it may generate meaningful rewards such as cashback or air miles.
 
-The product is not only a calculator.  
-It is a recommendation tool that converts rent amount, reward preference, card ownership, and effort tolerance into a clear action plan.
+However, users face several problems:
 
-The main goal is to help users answer:
+1. Credit card reward rules are difficult to compare.
+2. Service fees can reduce or eliminate reward value.
+3. Cashback and miles are not directly comparable unless a miles valuation assumption is used.
+4. Different miles cards use different spending-to-mile conversion ratios.
+5. Promotions and welcome offers may be attractive but are complex and frequently changing.
+6. Users may not know whether their existing cards are good enough.
+7. Users may not know whether applying for a new card is worth the effort.
 
-1. Is it worth paying rent by card?
-2. Which card or card combination should I use?
-3. How much reward value can I get after service fee?
-4. What should I do next?
-
----
-
-## 3. Product Positioning
-
-The product should be positioned as:
-
-> A rent payment reward strategy recommender.
-
-It should not be positioned only as:
-
-> A generic cashback calculator.
-
-The product must focus on decision support and user action.
+The product addresses these problems by presenting a structured, transparent recommendation based on clear assumptions.
 
 ---
 
 ## 4. Target Users
 
-### 4.1 Beginner Users
+Primary users:
 
-Users who:
-- Prefer simple instructions.
-- Do not want to compare many credit cards.
-- May not understand cashback caps or miles value.
-- Want to know whether the service fee is worth paying.
+- Renters who can pay rent through a rent payment platform.
+- Credit card users who want to maximize rewards.
+- Users comparing cashback versus air miles.
+- Users deciding whether to use an existing card or apply for a new card.
 
-Primary need:
+Secondary users:
 
-> Tell me the easiest profitable option.
-
----
-
-### 4.2 Practical Optimizers
-
-Users who:
-- Are willing to use 2 to 3 cards if the reward difference is meaningful.
-- Prefer cash rewards.
-- Want a good balance between value and effort.
-- Are likely to take action if the result is clear.
-
-Primary need:
-
-> Give me the best practical setup.
+- Performance marketing teams.
+- Card partnership teams.
+- Content and SEO teams.
+- Product teams operating rent payment or financial comparison platforms.
 
 ---
 
-### 4.3 Advanced / High-Rent Users
+## 5. Product Goals
 
-Users who:
-- Have higher rent amounts.
-- May hit cashback caps.
-- May be interested in miles.
-- Are willing to use mixed strategies.
+The product aims to:
 
-Primary need:
-
-> Help me combine cashback and miles to maximize value.
-
----
-
-## 5. Core User Problems
-
-The product must address the following user problems:
-
-1. Users do not want to calculate manually.
-2. Users feel using many cards is troublesome.
-3. Users may not own the recommended card.
-4. Users hesitate when they see service fees.
-5. Users do not know what action to take after seeing results.
-6. Users do not know where to apply for missing cards.
-7. Calculator flow may feel slow or confusing.
-8. Low-rent users may feel the reward amount is unattractive.
-9. High-rent users may not get enough cashback to offset the full service fee.
+1. Help users identify whether paying rent by card is financially worthwhile.
+2. Recommend a clear card strategy based on reward preference and effort tolerance.
+3. Compare cashback and miles strategies transparently.
+4. Show service fee impact clearly.
+5. Support card-specific base miles conversion ratios.
+6. Avoid misleading users with unsupported promotional or welcome-offer calculations.
+7. Drive users toward a practical next action.
+8. Create a reusable calculation and recommendation framework.
 
 ---
 
 ## 6. Product Principles
 
-### 6.1 Action First
+### 6.1 Transparency
 
-Every result must lead to at least one clear next action.
+Every recommendation should show the assumptions behind the result.
 
 Examples:
-- Start with existing cards.
-- Apply for a recommended card.
-- Download app.
-- View setup guide.
-- Compare with a miles strategy.
 
----
-
-### 6.2 Simplicity Before Maximum Reward
-
-The highest reward option is not always the recommended option.
-
-The recommended option should balance:
-- Net value.
-- Number of cards.
-- User preference.
-- Existing card ownership.
-- Ease of execution.
-- Clarity of next step.
-
----
-
-### 6.3 Service Fee Transparency
-
-The product must show service fee clearly.
-
-The product should also explain service fee in value terms:
-
-- Reward value.
+- Rent amount.
 - Service fee.
-- Net gain or net cost.
-- Service fee coverage rate.
-
-Do not hide the service fee.
+- Cashback rate.
+- Cashback cap.
+- Base miles conversion ratio.
+- Estimated miles earned.
+- Miles valuation assumption, if used.
 
 ---
 
-### 6.4 Fallback Always Exists
+### 6.2 Practicality
 
-If the user does not own a recommended card, the product must still provide a usable path.
+The product should recommend what the user can realistically do next.
 
 Examples:
-- Use existing card option.
-- Apply for missing card option.
-- See alternative card option.
-- Save plan for later.
+
+- Use an existing card.
+- Compare another reward type.
+- View card details.
+- Apply for a missing card.
+- Download the rent payment app.
+- Save the strategy.
 
 ---
 
-### 6.5 Platform Agnostic
+### 6.3 Separation of Reward Types
 
-The product must be designed so that it can be implemented on:
+Cashback and miles are different reward types and should be calculated separately.
 
-- Web app.
-- Mobile app.
-- Webflow.
-- WordPress.
-- Embedded widget.
-- Future frontend frameworks.
+Cashback is calculated in HKD value.
 
-Business logic should not depend on one CMS or frontend platform.
+Miles are calculated as miles earned using a spending-to-mile conversion ratio.
+
+Miles should only be converted into an estimated HKD value if a miles valuation assumption is explicitly configured and shown.
+
+---
+
+### 6.4 Fee Awareness
+
+The service fee must always be visible in result views.
+
+A reward strategy should not be presented as beneficial unless the service fee impact is considered.
+
+---
+
+### 6.5 No False Precision
+
+The product should avoid overclaiming certainty.
+
+Use wording such as:
+
+- Estimated reward.
+- May earn.
+- Based on current assumptions.
+- Subject to card issuer terms.
+- Excluding promotional miles offers in MVP.
+
+Avoid wording such as:
+
+- Guaranteed reward.
+- Definitely earn.
+- Best card for everyone.
+
+---
 
 ### 6.6 Miles Calculation Transparency
 
@@ -194,12 +169,31 @@ When showing miles rewards, the product must clearly show the spending-to-miles 
 
 Example:
 
-- HK$6 eligible spending = 1 mile
-- Displayed ratio: 6:1
+```text
+HK$6 eligible spending = 1 mile
+```
 
-Different cards may have different base conversion ratios. The product must not assume a universal miles earning rate.
+Displayed as:
 
-For MVP, only the card’s base miles conversion ratio is supported. Promotional miles ratios, welcome-offer ratios, and limited-time accelerated miles earning are excluded from MVP.
+```text
+HK$6 = 1 mile
+```
+
+or:
+
+```text
+6:1
+```
+
+Different cards may have different base conversion ratios, such as:
+
+- HK$6 = 1 mile.
+- HK$5 = 1 mile.
+- HK$4 = 1 mile.
+
+The product must not assume a universal miles earning rate.
+
+For MVP, only the card’s base miles conversion ratio is supported. Promotional miles ratios, welcome-offer ratios, and limited-time accelerated miles earning are excluded from calculation.
 
 ---
 
@@ -213,87 +207,124 @@ The MVP includes:
 - Reward preference selection.
 - Effort tolerance selection.
 - Existing card selection.
-- Basic service fee calculation.
-- Cashback strategy result.
+- Service fee calculation.
+- Cashback reward calculation.
 - Base spending-to-miles conversion ratio for miles cards.
 - Miles calculation using card-specific base conversion ratios.
 - Display of the miles conversion ratio used in each miles result.
-- Miles strategy result where applicable.
 - Mixed cashback and miles recommendation where applicable.
-- Result cards with clear CTA.
-- Missing card handling.
+- Result cards with clear assumptions.
+- Missing-card recommendation handling.
+- Basic CTA logic.
 - Basic card and promotion data model.
+- Basic analytics tracking.
+- AI coding guidelines for implementation consistency.
 
 ---
 
 ### 7.2 MVP Excludes
 
-The MVP does not include:
+The MVP excludes:
 
-- User login.
 - Payment execution.
-- Real-time bank API integration.
-- Automatic credit card application.
+- User login and account management.
+- Real-time card issuer API integration.
+- Real-time reward eligibility verification.
+- Guaranteed card approval.
 - Personalized financial advice.
-- Full credit card comparison platform.
-- Guaranteed reward eligibility checking.
-- Backend admin system unless required by implementation.
+- Automated card application.
+- Full backend admin panel unless required by implementation.
 - Promotional miles conversion ratios.
 - Welcome-offer miles conversion ratios.
 - Limited-time accelerated miles earning.
 - Complex tiered miles earning rules.
+- Bonus miles campaign calculation.
 
 ---
 
-## 8. Success Metrics
+## 8. Non-Goals
 
-Primary metrics:
+The product is not intended to:
+
+- Guarantee final reward amount.
+- Replace official card issuer terms.
+- Provide regulated financial advice.
+- Execute rent payment directly within the calculator.
+- Automatically apply for credit cards on behalf of users.
+- Model every issuer-specific edge case in MVP.
+- Calculate promotional miles or welcome-offer miles in MVP.
+
+---
+
+## 9. Success Metrics
+
+Potential success metrics include:
 
 - Calculator completion rate.
 - Result page view rate.
-- CTA click rate.
-- App download click rate.
-- Credit card application click rate.
-- Existing-card-start click rate.
-
-Secondary metrics:
-
-- Percentage of users selecting recommended plan.
-- Drop-off by step.
-- Missing-card CTA conversion.
-- Low-rent user engagement.
-- High-rent user engagement with miles strategy.
+- CTA click-through rate.
+- Card detail click-through rate.
+- App download click-through rate.
+- Existing card usage recommendation rate.
+- New card application intent rate.
+- Miles strategy engagement rate.
+- Cashback versus miles strategy selection rate.
+- User return rate.
+- User satisfaction or helpfulness rating.
 
 ---
 
-## 9. Non-Goals
+## 10. Key Risks
 
-This product should not:
-
-- Recommend credit cards as financial advice.
-- Guarantee approval for any card.
-- Guarantee reward eligibility.
-- Hide fees.
-- Force users to apply for new cards.
-- Require users to understand complex reward rules before seeing value.
-- Be tied permanently to Webflow, WordPress, or any single platform.
+| Risk | Description | Mitigation |
+| --- | --- | --- |
+| Incorrect reward assumptions | Card reward rules may change or be misunderstood | Maintain card data update process and show disclaimers |
+| Misleading miles valuation | Miles have subjective value | Show miles as miles first; show HKD estimate only with visible assumption |
+| Overcomplex MVP | Too many reward edge cases can delay launch | Limit MVP to base cashback and base miles conversion ratio |
+| Promotion volatility | Promotions and welcome offers change frequently | Exclude promotional miles ratios from MVP calculation |
+| User confusion | Users may not understand fee impact or miles ratio | Use clear copy, tooltips, and examples |
+| Data maintenance burden | Card and promotion data require updates | Define data ownership and verification frequency |
 
 ---
 
-## 10. Compliance and Disclaimer Direction
+## 11. Stakeholders
 
-The product must include clear disclaimers where relevant:
+| Role | Responsibility |
+| --- | --- |
+| Product Owner | Owns product scope, requirements, and prioritization |
+| Product Lead | Reviews strategy and business alignment |
+| Engineering Lead | Owns technical feasibility and implementation quality |
+| UX Lead | Owns user journey and interface behavior |
+| Content Lead | Owns copy, disclaimers, and CTA wording |
+| Data Owner | Owns card and promotion data quality |
+| Product Analytics Lead | Owns funnel and event measurement |
+| QA Lead | Owns test coverage and acceptance validation |
 
-- Rewards, fees, caps, and promotion terms may change.
-- Final reward eligibility depends on card issuer terms.
-- The tool provides estimation only.
-- Users should review official issuer terms before applying or making transactions.
+---
+
+## 12. Future Enhancements
+
+Potential post-MVP enhancements include:
+
+- Promotional miles conversion ratio calculation.
+- Welcome-offer miles bonus calculation.
+- Limited-time accelerated miles earning.
+- Tiered miles earning rules.
+- Merchant-category-specific earn rules.
+- User account and saved strategies.
+- Real-time card eligibility checking.
+- Real-time issuer terms monitoring.
+- Admin dashboard for card and promotion data.
+- Dynamic mile valuation by loyalty program.
+- Multi-month rent planning.
+- Split payment optimization.
+- Personalized card application recommendations.
 
 ---
 
 # Change Log
 
 | Date | Version | Changed By | Change Summary |
-|---|---:|---|---|
-| 2026-05-16 | 0.1.0 | Product / Engineering | Initial draft created. |
+| --- | ---: | --- | --- |
+| 2026-05-16 | 0.1.0 | Product / Engineering | Initial project charter created. |
 | 2026-05-16 | 0.2.0 | Product / Engineering | Added base spending-to-miles conversion ratio requirement for miles strategy. |
