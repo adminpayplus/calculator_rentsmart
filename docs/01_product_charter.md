@@ -188,6 +188,19 @@ The product must be designed so that it can be implemented on:
 
 Business logic should not depend on one CMS or frontend platform.
 
+### 6.6 Miles Calculation Transparency
+
+When showing miles rewards, the product must clearly show the spending-to-miles conversion ratio used for the calculation.
+
+Example:
+
+- HK$6 eligible spending = 1 mile
+- Displayed ratio: 6:1
+
+Different cards may have different base conversion ratios. The product must not assume a universal miles earning rate.
+
+For MVP, only the card’s base miles conversion ratio is supported. Promotional miles ratios, welcome-offer ratios, and limited-time accelerated miles earning are excluded from MVP.
+
 ---
 
 ## 7. MVP Scope
@@ -202,6 +215,9 @@ The MVP includes:
 - Existing card selection.
 - Basic service fee calculation.
 - Cashback strategy result.
+- Base spending-to-miles conversion ratio for miles cards.
+- Miles calculation using card-specific base conversion ratios.
+- Display of the miles conversion ratio used in each miles result.
 - Miles strategy result where applicable.
 - Mixed cashback and miles recommendation where applicable.
 - Result cards with clear CTA.
@@ -222,6 +238,10 @@ The MVP does not include:
 - Full credit card comparison platform.
 - Guaranteed reward eligibility checking.
 - Backend admin system unless required by implementation.
+- Promotional miles conversion ratios.
+- Welcome-offer miles conversion ratios.
+- Limited-time accelerated miles earning.
+- Complex tiered miles earning rules.
 
 ---
 
@@ -276,3 +296,4 @@ The product must include clear disclaimers where relevant:
 | Date | Version | Changed By | Change Summary |
 |---|---:|---|---|
 | 2026-05-16 | 0.1.0 | Product / Engineering | Initial draft created. |
+| 2026-05-16 | 0.2.0 | Product / Engineering | Added base spending-to-miles conversion ratio requirement for miles strategy. |
