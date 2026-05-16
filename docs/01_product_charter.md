@@ -1,3 +1,19 @@
+---
+doc_id: DOC-001
+title: Project Charter & Product Positioning
+version: 0.1.0
+status: Draft
+owner: Product Owner
+reviewers:
+  - Product Lead
+  - Engineering Lead
+  - UX Lead
+approvers:
+  - Product Owner
+  - Engineering Owner
+last_updated: 2026-05-16
+---
+
 # Project Charter & Product Positioning
 
 ## 1. Project Name
@@ -253,3 +269,10 @@ The product must include clear disclaimers where relevant:
 - The tool provides estimation only.
 - Users should review official issuer terms before applying or making transactions.
 
+---
+
+# Change Log
+
+| Date | Version | Changed By | Change Summary |
+|---|---:|---|---|
+| 2026-05-16 | 0.1.0 | Product / Engineering | Initial draft created. |
