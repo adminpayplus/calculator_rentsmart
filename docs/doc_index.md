@@ -1,10 +1,11 @@
 ---
 doc_id: DOC-000
 title: Documentation Index
-version: 0.1.0
+version: 0.2.0
 status: Draft
 owner: Product Owner
 reviewers:
+  - Product Lead
   - Engineering Lead
   - UX Lead
 approvers:
@@ -16,73 +17,34 @@ last_updated: 2026-05-16
 
 ## 1. Purpose
 
-This index lists all product and engineering specification documents for the Rental Rewards Strategy Tool.
+This document serves as the central index and governance reference for the Rental Rewards Strategy Tool documentation set.
 
-These documents are intended for:
+It defines:
 
-- Product planning.
-- UX design.
-- Engineering implementation.
-- AI-assisted coding.
-- QA validation.
-- Future platform migration.
+- The complete documentation structure.
+- The purpose of each document.
+- Documentation ownership.
+- Versioning expectations.
+- Current MVP reward logic scope.
+- How future changes should be managed.
 
----
-
-## 2. Document List
-
-| Doc ID | File | Title | Owner | Status |
-|---|---|---|---|---|
-| DOC-001 | 01_project_charter.md | Project Charter & Product Positioning | Product Owner | Draft |
-| DOC-002 | 02_product_requirements.md | Master Product & Feature Requirements | Product Owner | Draft |
-| DOC-003 | 03_user_journey_ux_flow.md | User Journey, UX Flow & Specification | UX Lead | Draft |
-| DOC-004 | 04_calculation_logic.md | Calculation Logic Specification | Engineering Lead | Draft |
-| DOC-005 | 05_card_promotion_data_management.md | Card & Promotion Data Management Specification | Data Lead | Draft |
-| DOC-006 | 06_content_cta_spec.md | Content, Messaging & CTA Specification | Content Lead | Draft |
-| DOC-007 | 07_platform_integration_spec.md | Platform Integration Specification | Engineering Lead | Draft |
-| DOC-008 | 08_analytics_tracking_spec.md | Analytics & Tracking Specification | Product Analytics Lead | Draft |
-| DOC-009 | 09_ai_coding_guidelines.md | AI Coding Guidelines | Engineering Lead | Draft |
+This document should be treated as the starting point for product, design, engineering, content, analytics, and AI-assisted development work.
 
 ---
 
-## 3. Status Definitions
+## 2. Documentation Structure
 
-| Status | Meaning |
-|---|---|
-| Draft | Working version. Not approved for final implementation. |
-| In Review | Under review by assigned reviewers. |
-| Approved | Approved for implementation. |
-| Deprecated | No longer maintained. |
+The repository documentation is organized under the `/docs` directory.
 
----
-
-## 4. Versioning Rules
-
-| Version Type | Meaning |
-|---|---|
-| 0.1.0 | Initial draft |
-| 0.x.0 | Draft-level content update |
-| 1.0.0 | First approved version |
-| 1.x.0 | Major content update after approval |
-| 1.0.x | Minor correction or clarification |
-
----
-
-## 5. Change Management
-
-Each document must include a Change Log at the bottom.
-
-Every meaningful update should include:
-
-- Date.
-- Version.
-- Changed by.
-- Change summary.
-
----
-
-# Change Log
-
-| Date | Version | Changed By | Change Summary |
-|---|---:|---|---|
-| 2026-05-16 | 0.1.0 | Product / Engineering | Initial documentation index created. |
+```txt
+/docs
+  00_docs_index.md
+  01_project_charter.md
+  02_product_requirements.md
+  03_user_journey_ux_flow.md
+  04_calculation_logic.md
+  05_card_promotion_data_management.md
+  06_content_cta_spec.md
+  07_platform_integration_spec.md
+  08_analytics_tracking_spec.md
+  09_ai_coding_guidelines.md
