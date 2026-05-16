@@ -1,297 +1,409 @@
 ---
 doc_id: DOC-007
 title: Platform Integration Specification
-version: 0.1.0
+version: 0.2.0
 status: Draft
 owner: Engineering Lead
 reviewers:
+  - Product Owner
   - Product Lead
-  - Frontend Lead
-  - Backend Lead
-  - DevOps Lead
+  - QA Lead
 approvers:
-  - Engineering Owner
   - Product Owner
 last_updated: 2026-05-16
 ---
 
 # Platform Integration Specification
 
-## 1. Purpose
+## 1. Overview
 
-This document defines how the product should be implemented across different platforms without locking business logic to one frontend or CMS.
+This document defines platform, frontend, backend, CMS, API, and integration requirements for the Rental Rewards Strategy Tool.
 
-Target platforms may include:
+The implementation should keep reward calculation logic reusable and platform-agnostic.
 
-- Custom web app.
-- Mobile app.
+Frontend implementations must not hardcode miles conversion assumptions.
+
+---
+
+## 2. Integration Principles
+
+### 2.1 Platform-Agnostic Business Logic
+
+Reward calculations should be implemented in a reusable module.
+
+The module should not depend on:
+
 - Webflow.
 - WordPress.
-- Embedded widget.
-- Backend API.
+- React.
+- Vue.
+- Specific CMS templates.
+- Marketing page markup.
 
 ---
 
-## 2. Architecture Principle
+### 2.2 Structured Card Data
 
-Business logic must be platform-independent.
+Card data must be structured and validated before calculation.
 
-Recommended separation:
+Miles cards must include `base_spending_per_mile`.
+
+---
+
+### 2.3 No Hardcoded Miles Rate
+
+Frontend and integration layers must not assume a universal miles earning rate.
+
+Miles ratio should come from the card data layer or calculation response.
+
+---
+
+### 2.4 Clear Separation
+
+Separate:
+
+- UI state.
+- Card data.
+- Calculation logic.
+- Recommendation logic.
+- Analytics tracking.
+- CTA routing.
+
+---
+
+## 3. High-Level Architecture
 
 ```text
-Data source
+User Interface
   ↓
-Calculation engine
+Input Validation
   ↓
-API or client adapter
+Card Data Layer
   ↓
-Frontend UI
+Calculation Engine
   ↓
-Analytics and CTA tracking
+Recommendation Engine
+  ↓
+Result Renderer
+  ↓
+Analytics Tracker
+  ↓
+CTA Router
 ```
 
 ---
 
-## 3. Core Modules
+## 4. Frontend Requirements
 
-### 3.1 Calculation Engine
+The frontend must:
 
-Responsible for:
+- Collect required user inputs.
+- Validate rent amount.
+- Allow reward preference selection.
+- Allow effort tolerance selection.
+- Allow existing card selection.
+- Render cashback, miles, and mixed strategy results.
+- Display service fee.
+- Display base miles conversion ratio for miles results.
+- Display estimated miles earned.
+- Display miles valuation assumption if enabled.
+- Show disclaimers.
+- Trigger analytics events.
+- Route CTA clicks.
 
-- Reading normalized card and promotion data.
-- Generating candidate plans.
-- Calculating reward, fee, and net value.
-- Ranking plans.
-- Returning structured output.
+The frontend must not:
 
-Should not handle:
-
-- UI rendering.
-- Analytics tracking.
-- CMS-specific logic.
-
----
-
-### 3.2 Data Adapter
-
-Responsible for:
-
-- Loading card data.
-- Loading promotion data.
-- Normalizing external data source format.
-- Validating data before use.
-
-Possible sources:
-
-- JSON file.
-- Google Sheet export.
-- WordPress.
-- Airtable.
-- CMS API.
-- Database.
+- Hardcode a miles conversion ratio.
+- Use promotional miles ratios in MVP calculations.
+- Combine miles and cashback into HKD value unless mile valuation is enabled.
 
 ---
 
-### 3.3 UI Layer
+## 5. Backend or Calculation Module Requirements
 
-Responsible for:
+The calculation module must:
 
-- User input.
-- Step navigation.
-- Result presentation.
-- CTA display.
-- Error states.
-
-Should consume structured calculation output.
-
----
-
-### 3.4 Tracking Layer
-
-Responsible for:
-
-- Emitting analytics events.
-- Tracking CTA clicks.
-- Tracking flow completion.
-- Supporting A/B tests, if needed.
+- Accept normalized user inputs.
+- Accept validated card data.
+- Calculate service fee.
+- Calculate cashback.
+- Calculate miles using `base_spending_per_mile`.
+- Exclude invalid cards from calculation.
+- Return calculation assumptions.
+- Return display-friendly miles ratio.
+- Return recommendation metadata.
+- Return validation issues where applicable.
 
 ---
 
-## 4. Suggested API Contract
+## 6. Data Contract
 
-### 4.1 Request
+### 6.1 Card Payload
 
 ```json
 {
-  "rent_amount": 20000,
+  "card_id": "card_001",
+  "card_name": "Example Miles Card",
+  "issuer": "Example Bank",
+  "reward_type": "miles",
   "currency": "HKD",
-  "reward_preference": "compare",
-  "effort_tolerance": "balanced",
-  "owned_card_ids": ["card_a", "card_b"],
-  "assumptions": {
-    "service_fee_rate": 0.015,
-    "mile_value": 0.1
+  "miles": {
+    "base_spending_per_mile": 6,
+    "display_miles_ratio": "HK$6 = 1 mile",
+    "miles_program": "Example Miles",
+    "eligible_for_rent_payment": true
+  },
+  "promotion": {
+    "has_promotion": true,
+    "promotion_description": "Welcome bonus available. Not included in this estimate.",
+    "promotion_url": "",
+    "promotion_used_in_calculation": false
+  },
+  "metadata": {
+    "is_active": true,
+    "last_verified": "2026-05-16",
+    "source_url": ""
   }
 }
 ```
 
-### 4.2 Response
+---
+
+### 6.2 Calculation Request Payload
 
 ```json
 {
-  "plans": [
-    {
-      "plan_id": "recommended_cashback",
-      "plan_type": "recommended",
-      "title": "Recommended Cashback Plan",
-      "description": "Balanced reward and simplicity.",
-      "cards_required": ["card_a", "card_b"],
-      "missing_cards": [],
-      "allocations": [
-        {
-          "card_id": "card_a",
-          "amount": 10000,
-          "reward_type": "cashback",
-          "reward_value": 400
-        }
-      ],
-      "total_cashback": 400,
-      "total_miles": 0,
-      "total_miles_value": 0,
-      "service_fee": 300,
-      "net_value": 100,
-      "coverage_rate": 1.33,
-      "primary_cta": {
-        "label": "Start with this plan",
-        "type": "app_download",
-        "url": "https://example.com"
-      },
-      "warnings": []
-    }
-  ],
-  "recommended_plan_id": "recommended_cashback",
-  "assumptions": {
-    "service_fee_rate": 0.015,
-    "mile_value": 0.1,
-    "data_last_updated": "2026-01-01"
-  },
-  "disclaimers": []
+  "rent_amount_hkd": 12000,
+  "reward_preference": "miles",
+  "effort_tolerance": "medium",
+  "owned_card_ids": ["card_001"],
+  "service_fee_rate": 0.015,
+  "mile_value_hkd": 0.1
 }
 ```
 
 ---
 
-## 5. Webflow Implementation Notes
+### 6.3 Miles Result Payload
 
-If implemented in Webflow:
-
-- Keep calculation logic in external JavaScript module or API.
-- Do not manually duplicate card rules inside Webflow elements.
-- Use Webflow only for layout, styling, and static content.
-- Load data from JSON or API.
-- Track CTA clicks with data attributes.
-
----
-
-## 6. WordPress Implementation Notes
-
-If implemented in WordPress:
-
-Possible approaches:
-
-- Shortcode widget.
-- Custom block.
-- Plugin.
-- Embedded React/Vue widget.
-- API-backed form.
-
-Recommended:
-
-- Store card and promotion data as custom post types or external JSON.
-- Keep calculation logic in plugin module or external API.
-- Avoid coupling logic to theme templates.
-
----
-
-## 7. Mobile App Implementation Notes
-
-If implemented in mobile app:
-
-- Use same calculation API or shared logic package.
-- Store only necessary local cache.
-- Keep data freshness visible.
-- CTA may deep link to payment flow or card application page.
-
----
-
-## 8. Embedded Widget Requirements
-
-The widget should support:
-
-- Mounting into a container element.
-- Configurable service fee rate.
-- Configurable CTA links.
-- Configurable theme tokens.
-- Event callbacks for analytics.
-
-Example:
-
-```javascript
-RentalRewardTool.mount("#reward-tool", {
-  serviceFeeRate: 0.015,
-  mileValue: 0.1,
-  ctaLinks: {
-    appDownload: "https://example.com/download"
-  },
-  onEvent: function(eventName, payload) {
-    console.log(eventName, payload);
-  }
-});
+```json
+{
+  "strategy_type": "miles",
+  "card_id": "card_001",
+  "card_name": "Example Miles Card",
+  "rent_amount_hkd": 12000,
+  "eligible_spending_hkd": 12000,
+  "base_spending_per_mile": 6,
+  "display_miles_ratio": "HK$6 = 1 mile",
+  "estimated_miles_earned": 2000,
+  "service_fee_hkd": 180,
+  "mile_value_enabled": true,
+  "mile_value_hkd": 0.1,
+  "estimated_miles_value_hkd": 200,
+  "net_estimated_value_hkd": 20,
+  "promotion_used_in_calculation": false,
+  "is_owned_card": true
+}
 ```
 
 ---
 
-## 9. Environment Configuration
+### 6.4 Cashback Result Payload
 
-Use environment-specific config for:
-
-- API base URL.
-- Data source URL.
-- Analytics ID.
-- CTA URLs.
-- Feature flags.
-- Debug mode.
-
-Do not hard-code production URLs inside business logic.
+```json
+{
+  "strategy_type": "cashback",
+  "card_id": "card_002",
+  "card_name": "Example Cashback Card",
+  "rent_amount_hkd": 12000,
+  "eligible_spending_hkd": 12000,
+  "cashback_rate": 0.015,
+  "cashback_cap_hkd": 200,
+  "estimated_cashback_hkd": 180,
+  "service_fee_hkd": 180,
+  "net_estimated_value_hkd": 0,
+  "is_owned_card": false
+}
+```
 
 ---
 
-## 10. Feature Flags
+### 6.5 Mixed Result Payload
 
-Recommended feature flags:
+```json
+{
+  "strategy_type": "mixed",
+  "rent_amount_hkd": 12000,
+  "service_fee_hkd": 180,
+  "cashback_component": {
+    "card_id": "card_002",
+    "eligible_spending_hkd": 6000,
+    "cashback_rate": 0.015,
+    "estimated_cashback_hkd": 90
+  },
+  "miles_component": {
+    "card_id": "card_001",
+    "eligible_spending_hkd": 6000,
+    "base_spending_per_mile": 6,
+    "display_miles_ratio": "HK$6 = 1 mile",
+    "estimated_miles_earned": 1000
+  },
+  "mile_value_enabled": false,
+  "net_estimated_value_hkd": null
+}
+```
 
-| Flag | Purpose |
+---
+
+## 7. Validation and Error Handling
+
+### 7.1 Invalid Rent Amount
+
+Return:
+
+```json
+{
+  "error_code": "INVALID_RENT_AMOUNT",
+  "message": "Rent amount must be greater than 0."
+}
+```
+
+---
+
+### 7.2 Missing Miles Ratio
+
+If a miles card is missing `base_spending_per_mile`, exclude it from calculation and return a validation issue.
+
+```json
+{
+  "validation_issues": [
+    {
+      "card_id": "card_001",
+      "field": "miles.base_spending_per_mile",
+      "issue": "Missing required field for miles calculation."
+    }
+  ]
+}
+```
+
+---
+
+### 7.3 Invalid Miles Ratio
+
+If `base_spending_per_mile <= 0`, exclude the card.
+
+```json
+{
+  "validation_issues": [
+    {
+      "card_id": "card_001",
+      "field": "miles.base_spending_per_mile",
+      "issue": "Value must be greater than 0."
+    }
+  ]
+}
+```
+
+---
+
+## 8. CMS Requirements
+
+If using a CMS to manage cards:
+
+The CMS must support:
+
+- Card ID.
+- Card name.
+- Issuer.
+- Reward type.
+- Cashback rate.
+- Cashback cap.
+- Base spending per mile.
+- Display miles ratio.
+- Miles program.
+- Rent payment eligibility.
+- Promotion description.
+- Promotion URL.
+- Promotion used in calculation flag.
+- Last verified date.
+- Source URL.
+- Active status.
+
+The CMS should validate miles cards before publishing.
+
+---
+
+## 9. Analytics Integration
+
+The frontend or backend must emit analytics events defined in `08_analytics_tracking_spec.md`.
+
+Important miles properties include:
+
+- `strategy_type`
+- `card_id`
+- `base_spending_per_mile`
+- `estimated_miles_earned`
+- `mile_value_enabled`
+- `promotion_used_in_calculation`
+
+---
+
+## 10. CTA Routing
+
+CTA behavior should be configurable.
+
+Examples:
+
+| CTA Type | Destination |
 | --- | --- |
-| `enable_miles_strategy` | Show miles calculations |
-| `enable_promotions` | Include promotions |
-| `enable_card_application_cta` | Show apply card CTA |
-| `enable_result_sharing` | Show share result |
-| `enable_debug_breakdown` | Show internal calculation details |
+| `use_existing_card` | Payment app or instructions |
+| `view_card_details` | Card detail page |
+| `compare_existing_cards` | Result alternative section |
+| `download_app` | App store or landing page |
+| `save_plan` | Save or share flow |
 
 ---
 
-## 11. Security Notes
+## 11. Testing Requirements
 
-- Do not expose private API keys in frontend.
-- Validate all user input.
-- Sanitize CMS-provided content.
-- Avoid storing personal data unless required.
-- Use HTTPS for API calls.
+Integration tests should verify:
+
+- Frontend does not hardcode miles ratio.
+- Miles result displays `display_miles_ratio`.
+- Calculation uses `base_spending_per_mile`.
+- Missing miles ratio excludes card.
+- Promotional miles data does not affect calculation.
+- Cashback calculation remains unchanged.
+- Mixed strategy returns separate cashback and miles components.
+
+---
+
+## 12. Security and Privacy
+
+The MVP should avoid collecting unnecessary personally identifiable information.
+
+Existing card selection should not require storing actual card numbers.
+
+Recommended owned-card payload:
+
+```json
+{
+  "owned_card_ids": ["card_001", "card_002"]
+}
+```
+
+Do not collect:
+
+- Full card number.
+- CVV.
+- Bank login credentials.
+- Sensitive authentication data.
 
 ---
 
 # Change Log
 
 | Date | Version | Changed By | Change Summary |
-|---|---:|---|---|
-| 2026-05-16 | 0.1.0 | Engineering | Initial draft created. |
+| --- | ---: | --- | --- |
+| 2026-05-16 | 0.1.0 | Engineering / Product | Initial platform integration specification created. |
+| 2026-05-16 | 0.2.0 | Engineering / Product | Added base spending-to-mile ratio to integration data contract and result payload. |
