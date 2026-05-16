@@ -1,405 +1,459 @@
 ---
 doc_id: DOC-002
-title: Master Product & Feature Requirements
-version: 0.1.0
+title: Product Requirements
+version: 0.2.0
 status: Draft
 owner: Product Owner
 reviewers:
   - Product Lead
   - Engineering Lead
   - UX Lead
-  - Data Lead
+  - QA Lead
 approvers:
   - Product Owner
-  - Engineering Owner
 last_updated: 2026-05-16
 ---
 
-# Master Product & Feature Requirements
+# Product Requirements
 
 ## 1. Overview
 
-This document defines the master product requirements for the **Rental Rewards Strategy Tool**.
+The Rental Rewards Strategy Tool helps users evaluate credit card reward strategies for rent payment.
 
-The tool recommends rent payment strategies based on:
+The product collects user inputs, applies reward calculation logic, and returns a practical recommendation based on cashback, miles, or mixed reward strategies.
 
-- Monthly rent amount.
-- Reward preference.
-- Effort tolerance.
-- Existing credit cards.
-- Card reward rules.
-- Promotion rules.
-- Service fee assumptions.
+The MVP must support card-specific base miles conversion ratios.
 
 ---
 
-## 2. Core Functional Requirements
+## 2. Objectives
 
-### FR-001: Rent Amount Input
+The product should:
 
-The system must allow the user to enter a monthly rent amount.
+1. Collect enough user information to calculate an estimated reward outcome.
+2. Compare cashback, miles, and mixed strategies.
+3. Show service fee impact clearly.
+4. Recommend practical next steps.
+5. Support existing-card and missing-card scenarios.
+6. Use card-specific base spending-to-mile conversion ratios for miles calculations.
+7. Avoid promotional or welcome-offer miles calculations in MVP.
+8. Provide transparent assumptions and disclaimers.
 
-Required behavior:
+---
 
-- Accept a positive numeric value.
-- Use **HKD** as the default currency.
-- Show a validation error for empty, zero, negative, or invalid input.
-- Format large numbers with separators where suitable.
+## 3. User Inputs
+
+### 3.1 Required Inputs
+
+| Input | Type | Required | Description |
+| --- | --- | ---: | --- |
+| Rent amount | Number | Yes | Monthly rent amount in HKD |
+| Reward preference | Enum | Yes | User preference: cashback, miles, balanced, not sure |
+| Effort tolerance | Enum | Yes | User willingness to apply for new card or manage complexity |
+| Existing card ownership | Selection | Yes | Cards user already owns, or none |
+
+---
+
+### 3.2 Optional Inputs
+
+| Input | Type | Required | Description |
+| --- | --- | ---: | --- |
+| Estimated mile value | Number | No | HKD value assumption per mile, if enabled |
+| Payment frequency | Enum | No | Monthly by default |
+| Card application willingness | Boolean | No | May be derived from effort tolerance |
+| Preferred miles program | String | No | Optional future enhancement |
+| Promotion interest | Boolean | No | Optional future enhancement |
+
+---
+
+## 4. Reward Types
+
+The MVP supports the following reward types:
+
+1. Cashback.
+2. Miles.
+3. Mixed cashback and miles strategy.
+
+---
+
+## 5. Cashback Requirements
+
+### 5.1 Cashback Calculation
+
+Cashback calculation must use:
+
+- Eligible spending.
+- Cashback rate.
+- Cashback cap, if applicable.
+- Service fee.
+
+Formula:
+
+```text
+cashback_earned = eligible_spending * cashback_rate
+```
+
+If a cap applies:
+
+```text
+cashback_earned = min(eligible_spending * cashback_rate, cashback_cap_hkd)
+```
+
+Net value:
+
+```text
+net_cashback_value = cashback_earned - service_fee
+```
+
+---
+
+### 5.2 Cashback Result Display
+
+Cashback result cards must show:
+
+- Card name.
+- Rent amount.
+- Eligible spending amount.
+- Cashback rate.
+- Cashback cap, if applicable.
+- Estimated cashback earned.
+- Service fee.
+- Net estimated gain or cost.
+- CTA.
+
+Cashback logic is not affected by miles conversion ratio requirements.
+
+---
+
+## 6. Miles Requirements
+
+### 6.1 Base Miles Conversion Ratio
+
+For all miles reward calculations, the product must use the card’s base spending-to-mile conversion ratio.
 
 Example:
 
 ```text
-Monthly rent: HK$20,000
+HK$6 eligible spending = 1 mile
 ```
 
----
-
-### FR-002: Reward Preference Selection
-
-The system must allow the user to select a reward preference.
-
-Options:
-
-- Cashback.
-- Miles.
-- Compare both.
-
-Default option:
-
-- Compare both.
-
-The product should avoid forcing users to choose too early.
-
----
-
-### FR-003: Effort Tolerance Selection
-
-The system must ask how many cards the user is willing to use.
-
-Options:
-
-- 1 card, simplest.
-- 2 to 3 cards, balanced.
-- 4 or more cards, maximize value.
-
-This input affects recommendation ranking.
-
----
-
-### FR-004: Existing Card Selection
-
-The system must allow users to indicate cards they already own.
-
-Minimum supported behavior:
-
-- Search by card name or bank.
-- Quick-select common cards.
-- Allow **“I am not sure.”**
-- Allow **“I do not have these cards.”**
-
-The system must not block users who do not know their card names.
-
----
-
-### FR-005: Generate Strategy Results
-
-The system must generate up to three strategy result cards:
-
-1. Simplest plan.
-2. Recommended plan.
-3. Highest value plan.
-
-The recommended plan is not always the highest value plan.
-
----
-
-### FR-006: Show Calculation Breakdown
-
-Each result card must show:
-
-- Plan name.
-- Suitable user type.
-- Number of cards required.
-- Card allocation amount.
-- Estimated reward value.
-- Estimated service fee.
-- Net gain or net cost.
-- Service fee coverage rate.
-- Missing cards, if any.
-- Next action.
-
----
-
-### FR-007: Service Fee Handling
-
-The system must calculate the service fee based on rent amount and configured fee rate.
-
-Minimum formula:
+Displayed as:
 
 ```text
-service_fee = rent_amount * service_fee_rate
+HK$6 = 1 mile
 ```
 
-The service fee rate must be configurable.
+or:
 
-The product must show the service fee as both:
+```text
+6:1
+```
 
-- Dollar amount.
-- Part of the net value calculation.
+The system must not use a fixed default miles earning rate across all cards.
+
+Different cards may have different base conversion ratios, such as:
+
+- HK$6 = 1 mile.
+- HK$5 = 1 mile.
+- HK$4 = 1 mile.
 
 ---
 
-### FR-008: Cashback Reward Calculation
+### 6.2 Supported MVP Miles Logic
 
-The system must estimate cashback based on card rules.
+The MVP supports:
 
-Supported fields:
+- Card-specific base spending-to-mile conversion ratio.
+- Basic miles earned calculation.
+- Display of miles earned.
+- Display of conversion ratio used.
+- Optional estimated HKD value of miles if a mile valuation assumption is configured.
+
+The MVP does not support:
+
+- Promotional miles earning ratio.
+- Welcome-offer miles earning ratio.
+- Time-limited accelerated miles earning.
+- Complex tiered miles earning.
+- Bonus miles campaigns.
+- Merchant-category-specific miles multipliers.
+
+---
+
+### 6.3 Miles Calculation Formula
+
+```text
+miles_earned = floor(eligible_spending / base_spending_per_mile)
+```
+
+Example:
+
+```text
+eligible_spending = HK$12,000
+base_spending_per_mile = HK$6
+
+miles_earned = floor(12,000 / 6)
+miles_earned = 2,000 miles
+```
+
+---
+
+### 6.4 Miles Result Display
+
+Miles result cards must show:
+
+- Card name.
+- Rent amount.
+- Eligible spending amount.
+- Base spending-to-mile conversion ratio.
+- Estimated miles earned.
+- Service fee.
+- Estimated miles value, if mile valuation is enabled.
+- Net estimated value, if mile valuation is enabled.
+- CTA.
+
+Example UI copy:
+
+```text
+Using this card, every HK$6 eligible spending earns 1 mile.
+For HK$12,000 rent, you may earn approximately 2,000 miles.
+```
+
+---
+
+### 6.5 Miles Valuation
+
+Miles should be shown first as miles earned.
+
+The product may optionally show estimated miles value if a mile valuation assumption is configured.
+
+Formula:
+
+```text
+estimated_miles_value = miles_earned * mile_value_hkd
+```
+
+If miles valuation is enabled, the system must show the assumption used.
+
+Example:
+
+```text
+Assumption: 1 mile = HK$0.10
+```
+
+If miles valuation is not enabled, the system must not show net HKD miles value.
+
+---
+
+## 7. Mixed Strategy Requirements
+
+A mixed cashback and miles strategy may be shown when it is useful to compare or combine reward approaches.
+
+Cashback and miles must be calculated separately.
+
+Cashback portion:
+
+```text
+cashback_earned = cashback_eligible_spending * cashback_rate
+```
+
+Miles portion:
+
+```text
+miles_earned = floor(miles_eligible_spending / base_spending_per_mile)
+```
+
+The result should not combine cashback and miles into one HKD value unless a miles valuation assumption is explicitly enabled.
+
+Mixed strategy result cards must show:
+
+- Cashback card and cashback outcome.
+- Miles card and miles outcome.
+- Base miles conversion ratio for the miles card.
+- Service fee.
+- Total estimated HKD value only if miles valuation is enabled.
+- CTA.
+
+---
+
+## 8. Recommendation Requirements
+
+The system should recommend a strategy based on:
+
+- Net estimated value.
+- Reward preference.
+- Existing card ownership.
+- Effort tolerance.
+- Missing-card availability.
+- Clarity of next action.
+
+---
+
+### 8.1 Recommendation Priority
+
+The recommendation engine should avoid recommending a strategy that contradicts the user’s stated preference unless the value difference is material and clearly explained.
+
+Example:
+
+```text
+You selected miles, but this cashback option appears to provide higher estimated value after service fee.
+```
+
+---
+
+### 8.2 Existing Card Handling
+
+If the user already owns a suitable card, the tool should prioritize practical usage.
+
+Example CTA:
+
+```text
+Use this card for your next rent payment
+```
+
+---
+
+### 8.3 Missing Card Handling
+
+If the best strategy requires a card the user does not own, the result should clearly state that.
+
+Example CTA:
+
+```text
+View card details
+```
+
+or:
+
+```text
+Compare with cards you already own
+```
+
+---
+
+## 9. Result Page Requirements
+
+The result page must include:
+
+- Recommended strategy.
+- Calculation breakdown.
+- Reward assumptions.
+- Service fee.
+- User’s selected preference.
+- Alternative strategy options.
+- CTA.
+- Disclaimer.
+
+---
+
+## 10. Content and Disclaimer Requirements
+
+The product must use estimate-based language.
+
+Recommended wording:
+
+```text
+Estimated reward
+```
+
+```text
+May earn
+```
+
+```text
+Based on current assumptions
+```
+
+```text
+Subject to card issuer terms
+```
+
+For miles specifically:
+
+```text
+This estimate uses the card’s base miles conversion ratio only. Promotional miles offers, welcome bonuses, and limited-time accelerated miles offers are not included.
+```
+
+---
+
+## 11. Data Requirements
+
+Cards must include enough data to support the reward calculation.
+
+For cashback cards:
 
 - Cashback rate.
-- Eligible spending cap.
-- Monthly cap.
-- Reward cap.
-- Minimum spending, if applicable.
-- Exclusion flag if rent payment is not eligible.
+- Cashback cap, if applicable.
+- Eligibility flag.
 
-Basic formula:
+For miles cards:
 
-```text
-eligible_amount = min(allocated_amount, card_spending_cap)
-cashback = eligible_amount * cashback_rate
-cashback = min(cashback, cashback_cap) if cashback_cap exists
-```
+- `base_spending_per_mile`.
+- Display miles ratio.
+- Miles program, if applicable.
+- Eligibility flag.
 
----
+For mixed cards:
 
-### FR-009: Miles Reward Calculation
-
-The system must estimate miles based on card rules.
-
-Supported fields:
-
-- HKD per mile.
-- Eligible spending cap.
-- Miles cap.
-- Miles valuation assumption.
-
-Basic formula:
-
-```text
-miles = eligible_amount / hkd_per_mile
-miles_value = miles * mile_value_assumption
-```
-
-The mile value assumption must be configurable.
+- Cashback fields where applicable.
+- Miles fields where applicable.
 
 ---
 
-### FR-010: Mixed Cashback and Miles Strategy
+## 12. Acceptance Criteria
 
-For high-rent users or users selecting **“compare both”**, the system should support mixed strategies.
+### 12.1 Cashback Acceptance Criteria
 
-A mixed strategy may:
-
-1. Use cashback cards to offset the service fee.
-2. Use miles cards for the remaining rent amount.
-3. Show effective cost per mile if net cash cost remains.
-
-Example output:
-
-```text
-Cashback covers 70% of the service fee.
-Remaining cost: HK$300.
-Estimated miles earned: 20,000.
-Effective cost per mile: HK$0.015.
-```
+- Given rent amount and cashback card data, the system calculates estimated cashback.
+- If cashback cap exists, the system applies the cap.
+- The system subtracts service fee from cashback value.
+- The result displays estimated cashback and service fee.
 
 ---
 
-### FR-011: Missing Card Handling
+### 12.2 Miles Acceptance Criteria
 
-If a recommended plan requires cards the user does not own, the result must show:
-
-- What the user can do with existing cards.
-- What additional value can be unlocked by applying for missing cards.
-- CTA to application page, if available.
-- Alternative card, if available.
-
-The system must not show a dead end.
-
----
-
-### FR-012: Low-Rent User Handling
-
-If the calculated net gain is low, the system should avoid over-complicated recommendations.
-
-Suggested behavior:
-
-- Recommend a simple 1-card strategy.
-- Show annualized value.
-- Suggest a high-reward card only if the value difference is meaningful.
-- Avoid recommending many cards for small incremental value.
+- Given a miles card with `base_spending_per_mile`, the system calculates miles using that field.
+- The system does not use a universal miles rate.
+- The system displays the conversion ratio used.
+- The system rounds miles down using `floor()`.
+- The system excludes promotional and welcome-offer miles ratios from calculation.
+- If mile valuation is enabled, the system displays the valuation assumption.
+- If mile valuation is disabled, the system does not show net HKD miles value.
 
 ---
 
-### FR-013: High-Rent User Handling
+### 12.3 Mixed Strategy Acceptance Criteria
 
-If cashback caps limit value, the system should show:
-
-- Cashback cap impact.
-- Service fee coverage rate.
-- Mixed cashback and miles option.
-- Effective cost per mile, where applicable.
+- The system calculates cashback and miles separately.
+- The system displays the miles card’s base spending-to-mile conversion ratio.
+- The system only combines value into HKD if mile valuation is enabled.
+- The system shows a clear CTA.
 
 ---
 
-### FR-014: CTA Generation
+## 13. Out of Scope for MVP
 
-Each result must include one or more CTAs.
+The following are out of scope:
 
-Possible CTAs:
-
-- Start with existing cards.
-- Download app.
-- Apply for missing card.
-- View setup guide.
-- Compare with miles.
-- Save result.
-- Share result.
-
-At least one CTA must be available for every result state.
-
----
-
-## 3. Recommendation Ranking Requirements
-
-The system should rank strategies using a weighted approach.
-
-Recommended factors:
-
-- Net value.
-- Simplicity.
-- Existing card ownership.
-- Match with reward preference.
-- Number of required cards.
-- Missing card penalty.
-- Promotion confidence.
-- Action readiness.
-
-The ranking method can be simple in MVP.
-
-Example score:
-
-```text
-recommendation_score =
-  value_score
-+ simplicity_score
-+ ownership_score
-+ preference_match_score
-- missing_card_penalty
-- complexity_penalty
-```
-
-Do not hard-code assumptions into UI components.
-
----
-
-## 4. Non-Functional Requirements
-
-### NFR-001: Platform Independence
-
-Business logic must be separable from frontend rendering.
-
-The calculation engine should be usable by:
-
-- Webflow embed.
-- WordPress plugin.
-- Web app.
-- Mobile app.
-- Backend API.
-
----
-
-### NFR-002: Configurability
-
-The following values must be configurable:
-
-- Service fee rate.
-- Mile value assumption.
-- Card reward rules.
-- Promotion rules.
-- CTA links.
-- Disclaimer text.
-- Low-rent threshold.
-- High-rent threshold.
-- Recommendation scoring weights.
-
----
-
-### NFR-003: Maintainability
-
-Card and promotion data should be maintained separately from calculation logic.
-
-The frontend should consume normalized data.
-
----
-
-### NFR-004: Performance
-
-The tool should return results quickly enough for interactive use.
-
-Target:
-
-- Calculation response should feel instant for normal user input.
-- Initial page load should not depend on heavy external scripts unless required.
-
----
-
-### NFR-005: Accessibility
-
-The UI should support:
-
-- Keyboard navigation.
-- Visible focus states.
-- Clear labels.
-- Sufficient contrast.
-- Mobile-friendly layout.
-- Error messages near relevant inputs.
-
----
-
-### NFR-006: Analytics Readiness
-
-The product must expose key interaction events for analytics.
-
-Examples:
-
-- Rent input completed.
-- Preference selected.
-- Card selected.
-- Result viewed.
-- CTA clicked.
-
----
-
-## 5. Out of Scope for MVP
-
-The following are out of scope unless separately approved:
-
-- Full user account system.
-- Payment processing.
-- Real-time bank reward verification.
-- Credit score checks.
-- Automated application submission.
-- Bank API integrations.
-- Personalized regulated financial advice.
-- Advanced tax treatment.
-- Multi-currency support.
-
+- Payment execution.
+- User account login.
+- Real-time bank API integration.
+- Real-time issuer reward validation.
+- Card approval prediction.
+- Personalized financial advice.
+- Promotional miles conversion ratio calculation.
+- Welcome-offer miles conversion ratio calculation.
+- Limited-time accelerated miles calculation.
+- Bonus miles campaign calculation.
+- Complex tiered miles earning.
+- Full issuer-specific rounding exceptions.
 
 ---
 
 # Change Log
 
 | Date | Version | Changed By | Change Summary |
-|---|---:|---|---|
-| 2026-05-16 | 0.1.0 | Product / Engineering | Initial draft created. |
+| --- | ---: | --- | --- |
+| 2026-05-16 | 0.1.0 | Product / Engineering | Initial product requirements created. |
+| 2026-05-16 | 0.2.0 | Product / Engineering | Added base spending-to-mile conversion ratio requirements for miles calculation and display. |
