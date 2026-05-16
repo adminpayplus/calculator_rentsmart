@@ -18,113 +18,127 @@ last_updated: 2026-05-16
 
 ## 1. Purpose
 
-This document is the central index for the project documentation set.
+This document is the central index for the documentation in the `docs/` folder.
 
-It helps readers quickly understand:
+It helps readers understand:
 
 1. Which documents exist.
 2. What each document is for.
-3. Which document to read for a specific topic.
+3. Which document should be used as the source of truth for each topic.
+4. Suggested reading order by role.
 
-This document should not duplicate detailed product scope, business rules, calculation logic, UX flow, data model, or QA requirements. Those details belong in the dedicated documents listed below.
+This document should stay lightweight and should not duplicate detailed product scope, requirements, calculation logic, UX flow, content rules, integration rules, analytics tracking, or AI coding instructions.
+
+Those details belong in the dedicated documents listed below.
 
 ---
 
-## 2. Documentation Set
+## 2. Repository Documentation Structure
+
+```text
+README.md
+docs/
+  00_doc_index.md
+  01_product_charter.md
+  02_product_requirement.md
+  03_user_journey_ux_flow.md
+  04_calculation_logic.md
+  05_card_promotion_data_management.md
+  06_content_CTA_spec.md
+  07_platform_integration_spec.md
+  08_analytics_tracking_spec.md
+  09_ai_coding_guidlines.md
+```
+
+Note: If the actual filename for document 05 differs, update the filename here to match the repository exactly.
+
+---
+
+## 3. Documentation Set
 
 | Order | Document | Purpose |
-|---:|---|---|
-| 00 | `00_doc_index.md` | Central documentation index and reading guide. |
-| 01 | `01_product_brief.md` | Product problem, target users, goals, MVP scope, non-goals, and success criteria. |
-| 02 | `02_requirements.md` | Functional and non-functional product requirements. |
-| 03 | `03_user_journey_ux_flow.md` | User journey, UX flow rules, step guidance, result behavior, and CTA rules. |
-| 04 | `04_calculation_logic.md` | Reward, service fee, net value, miles, cap handling, and strategy calculation rules. |
-| 05 | `05_data_model.md` | Core data entities, fields, relationships, and data assumptions. |
-| 06 | `06_api_contract.md` | API endpoints, request/response shapes, error behavior, and integration expectations. |
-| 07 | `07_card_and_strategy_rules.md` | Card eligibility rules, strategy rules, recommendation constraints, and ranking logic. |
-| 08 | `08_tracking_analytics.md` | Event tracking, funnel analytics, conversion metrics, and analytics implementation rules. |
-| 09 | `09_qa_acceptance_criteria.md` | QA scenarios, acceptance criteria, edge cases, and release validation checklist. |
-| 10 | `10_risks_open_questions.md` | Known risks, unresolved questions, assumptions, and follow-up decisions. |
-
----
-
-## 3. Recommended Reading Order
-
-### 3.1 Product and Planning
-
-Read these first to understand the purpose and scope of the product:
-
-1. `01_product_brief.md`
-2. `02_requirements.md`
-3. `10_risks_open_questions.md`
-
-### 3.2 UX and Recommendation Behavior
-
-Read these to understand the user journey and recommendation behavior:
-
-1. `03_user_journey_ux_flow.md`
-2. `07_card_and_strategy_rules.md`
-3. `04_calculation_logic.md`
-
-### 3.3 Engineering Implementation
-
-Read these when implementing the product:
-
-1. `02_requirements.md`
-2. `05_data_model.md`
-3. `06_api_contract.md`
-4. `04_calculation_logic.md`
-5. `07_card_and_strategy_rules.md`
-
-### 3.4 QA and Release Validation
-
-Read these when preparing test cases and validating release readiness:
-
-1. `09_qa_acceptance_criteria.md`
-2. `02_requirements.md`
-3. `03_user_journey_ux_flow.md`
-4. `04_calculation_logic.md`
-5. `07_card_and_strategy_rules.md`
-
-### 3.5 Analytics and Measurement
-
-Read this when implementing or validating tracking:
-
-1. `08_tracking_analytics.md`
+| --- | --- | --- |
+| 00 | `00_doc_index.md` | Index for the `docs/` folder and source-of-truth guide. |
+| 01 | `01_product_charter.md` | Product purpose, goals, users, scope, success criteria, and high-level product direction. |
+| 02 | `02_product_requirement.md` | Product requirements, functional expectations, constraints, and acceptance-oriented requirements. |
+| 03 | `03_user_journey_ux_flow.md` | User journey, UX flow steps, decision points, result behavior, and UX guidance. |
+| 04 | `04_calculation_logic.md` | Calculation formulas, reward assumptions, fee logic, net value logic, and calculation examples. |
+| 05 | `05_card_promotion_data_management.md` | Card, promotion, reward, cap, eligibility, and data management rules. |
+| 06 | `06_content_CTA_spec.md` | Content rules, CTA behavior, copy guidance, disclaimers, and user-facing messaging. |
+| 07 | `07_platform_integration_spec.md` | Platform integration requirements, external dependencies, and integration behavior. |
+| 08 | `08_analytics_tracking_spec.md` | Analytics events, tracking requirements, funnel metrics, and measurement rules. |
+| 09 | `09_ai_coding_guidlines.md` | AI-assisted coding rules, implementation guardrails, and coding workflow instructions. |
 
 ---
 
 ## 4. Source of Truth by Topic
 
 | Topic | Primary Document |
-|---|---|
-| Product goals and MVP scope | `01_product_brief.md` |
-| Functional requirements | `02_requirements.md` |
-| UX flow and user journey | `03_user_journey_ux_flow.md` |
-| Calculation formulas and assumptions | `04_calculation_logic.md` |
-| Data entities and fields | `05_data_model.md` |
-| API request/response behavior | `06_api_contract.md` |
-| Card eligibility and strategy ranking | `07_card_and_strategy_rules.md` |
-| Analytics events and funnel tracking | `08_tracking_analytics.md` |
-| QA test cases and acceptance criteria | `09_qa_acceptance_criteria.md` |
-| Risks and open questions | `10_risks_open_questions.md` |
+| --- | --- |
+| Documentation navigation | `00_doc_index.md` |
+| Product purpose, goals, and scope | `01_product_charter.md` |
+| Product requirements | `02_product_requirement.md` |
+| User journey and UX behavior | `03_user_journey_ux_flow.md` |
+| Calculation logic and formulas | `04_calculation_logic.md` |
+| Card and promotion data rules | `05_card_promotion_data_management.md` |
+| Content, copy, CTA, and disclaimer rules | `06_content_CTA_spec.md` |
+| Platform and integration behavior | `07_platform_integration_spec.md` |
+| Analytics and tracking | `08_analytics_tracking_spec.md` |
+| AI coding and implementation guardrails | `09_ai_coding_guidlines.md` |
 
 ---
 
-## 5. Maintenance Rules
+## 5. Recommended Reading Order
 
-1. Keep this document focused on documentation navigation.
-2. Do not duplicate detailed requirements from other documents.
-3. When a new document is added, update the documentation set table.
-4. When a document is renamed, update all references in this index.
-5. When ownership or source-of-truth responsibility changes, update the source-of-truth table.
-6. Detailed business logic, UX rules, API behavior, QA criteria, and project scope should remain in their dedicated documents.
+### 5.1 For Product Review
+- `01_product_charter.md`
+- `02_product_requirement.md`
+- `03_user_journey_ux_flow.md`
+- `06_content_CTA_spec.md`
+
+### 5.2 For UX / Content Review
+- `03_user_journey_ux_flow.md`
+- `06_content_CTA_spec.md`
+- `01_product_charter.md`
+- `02_product_requirement.md`
+
+### 5.3 For Engineering Implementation
+- `02_product_requirement.md`
+- `04_calculation_logic.md`
+- `05_card_promotion_data_management.md`
+- `07_platform_integration_spec.md`
+- `09_ai_coding_guidlines.md`
+
+### 5.4 For Analytics Implementation
+- `08_analytics_tracking_spec.md`
+- `03_user_journey_ux_flow.md`
+- `06_content_CTA_spec.md`
+
+### 5.5 For QA / Review
+- `02_product_requirement.md`
+- `03_user_journey_ux_flow.md`
+- `04_calculation_logic.md`
+- `05_card_promotion_data_management.md`
+- `06_content_CTA_spec.md`
+- `07_platform_integration_spec.md`
+- `08_analytics_tracking_spec.md`
+
+---
+
+## 6. Maintenance Rules
+
+- Keep this document focused on navigation and source-of-truth mapping.
+- Do not duplicate detailed rules from other documents.
+- If a rule changes, update the most specific source document first.
+- If a document is added, removed, renamed, or reordered, update this index.
+- If two documents conflict, follow the most specific source document for that topic.
+- If the conflict cannot be resolved immediately, add a note to the relevant source document and assign an owner.
 
 ---
 
 # Change Log
 
 | Date | Version | Changed By | Change Summary |
-|---|---:|---|---|
-| 2026-05-16 | 0.1.1 | Product / Docs | Removed duplicated product scope, MVP, non-MVP, and logic details; refocused document as navigation index and source-of-truth map. |
+| --- | ---: | --- | --- |
+| 2026-05-16 | 0.1.1 | Product / Docs | Updated documentation index to match actual repo structure and removed duplicated product, MVP, logic, and scope content. |
 | 2026-05-16 | 0.1.0 | Product / Docs | Initial draft created. |
